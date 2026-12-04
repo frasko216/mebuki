@@ -1,10 +1,11 @@
 // Service worker de Mebuki : l'appli marche hors ligne.
 // La liste ASSETS et VERSION sont remplies au build par vite.config.js.
-const ASSETS = ["./","./assets/index-CYxYAk8c.js","./assets/coffre-hlg1Fnhe.js","./assets/MochiyPopOne-400-B-XEkQuZ.woff2","./assets/ZenMaruGothic-500-SHJzRquW.woff2","./assets/ZenMaruGothic-700-CSiy1nnP.woff2","./assets/ZenMaruGothic-900-ClrOxROE.woff2","./assets/index-P8CPD23o.css","./apple-touch-icon.png","./bandeaux.json","./ciqual.json","./coach.json","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./OFL-MochiyPopOne.txt","./OFL-ZenMaruGothic.txt","./recettes.json","./reperes.json","./sport.json"];
-const CACHE = 'mebuki-28ff792833';
+const ASSETS = ["./","./assets/index-CTPlZ7RP.js","./assets/MochiyPopOne-400-B-XEkQuZ.woff2","./assets/ZenMaruGothic-500-SHJzRquW.woff2","./assets/ZenMaruGothic-700-CSiy1nnP.woff2","./assets/ZenMaruGothic-900-ClrOxROE.woff2","./assets/index-COYb1HiH.css","./apple-touch-icon.png","./bandeaux.json","./ciqual.json","./coach.json","./icon-192.png","./icon-512.png","./icon.svg","./manifest.webmanifest","./OFL-MochiyPopOne.txt","./OFL-ZenMaruGothic.txt","./recettes.json","./reperes.json","./sport.json"];
+const CACHE = 'mebuki-588af4bf10';
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache: 'reload' : on prend les fichiers sur le réseau, jamais une vieille copie du cache HTTP du navigateur.
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
